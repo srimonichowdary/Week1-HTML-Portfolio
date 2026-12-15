@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Srimoni | Personal Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f8fc;
+            color: #25243a;
+            line-height: 1.7;
+        }
+
+        :root {
+            --primary: #6554c0;
+            --dark: #19172e;
+            --light: #f8f8fc;
+            --muted: #77758b;
+            --white: #ffffff;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 9%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #45435a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* HERO SECTION */
+
+        header {
+            min-height: 520px;
+            background: linear-gradient(120deg, #19172e, #30265b);
+            color: white;
+            padding: 90px 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 620px;
+        }
+
+        .hero-text .intro {
+            color: #c0b6ff;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        header h1 span {
+            color: #a99bff;
+        }
+
+        .hero-text p {
+            color: #d0cde0;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 13px 27px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #806fe0;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 7px solid rgba(255,255,255,0.15);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 85px 9%;
+            scroll-margin-top: 75px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--dark);
+            margin-top: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        /* ABOUT */
+
+        #about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #69677c;
+            margin-bottom: 15px;
+        }
+
+        /* SKILLS */
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .skill {
+            background: white;
+            border: 1px solid #e9e5fa;
+            padding: 14px 24px;
+            border-radius: 9px;
+            font-weight: 600;
+            color: #40376e;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        /* PROJECTS */
+
+        #projects {
+            background: white;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #eeeaf7;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(50,35,100,0.10);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #f0edff;
+            color: var(--primary);
+            padding: 5px 11px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* CONTACT */
+
+        #contact {
+            background: #f8f8fc;
+        }
+
+        .contact-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+        }
+
+        form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2dfed;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        form button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background: #5141a8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer p {
+            color: #c5c1d8;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #b8aaff;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+            header {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 65px 7%;
+            }
+
+            header h1 {
+                font-size: 40px;
+            }
+
+            .hero-image {
+                width: 190px;
+                height: 190px;
+            }
+
+            .projects-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            header h1 {
+                font-size: 34px;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .contact-container {
+                padding: 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">S.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO / HEADER -->
+
+    <header id="home">
+
+        <div class="hero-text">
+
+            <p class="intro">Hello, welcome to my portfolio</p>
+
+            <h1>
+                Hi, I'm Srimoni.<br>
+                An Aspiring <span>Developer.</span>
+            </h1>
+
+            <p>
+                I am a Computer Science student passionate about
+                technology, programming and building meaningful
+                digital experiences. I enjoy exploring new
+                technologies and turning ideas into practical
+                solutions.
+            </p>
+
+            <a href="#projects" class="hero-button">
+                Explore My Projects
+            </a>
+
+        </div>
+
+        <img
+            class="hero-image"
+            src="https://placehold.co/400x400/55448c/ffffff?text=Your+Photo"
+            alt="Profile photograph placeholder for Srimoni">
+
+    </header>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <div class="section-heading">
+            <span>Get to know me</span>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                I am a Computer Science student with a strong
+                interest in software development, Artificial
+                Intelligence and Machine Learning.
+            </p>
+
+            <p>
+                I enjoy learning programming languages,
+                understanding technical concepts and working
+                on projects that solve real-world problems.
+                I believe in continuous learning, creativity
+                and improving my technical skills.
+            </p>
+
+            <p>
+                My goal is to grow as a software developer
+                and contribute to innovative technology
+                solutions.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+
+        <div class="section-heading">
+            <span>What I work with</span>
+            <h2>Technical Skills</h2>
+            <p>Technologies and abilities I am developing.</p>
+        </div>
+
+        <ul class="skills-container">
+
+            <li class="skill">Python</li>
+            <li class="skill">HTML</li>
+            <li class="skill">CSS</li>
+            <li class="skill">SQL</li>
+            <li class="skill">Machine Learning</li>
+            <li class="skill">Data Structures</li>
+            <li class="skill">DBMS</li>
+            <li class="skill">Object-Oriented Programming</li>
+            <li class="skill">Problem Solving</li>
+            <li class="skill">Communication</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section id="projects">
+
+        <div class="section-heading">
+            <span>My recent work</span>
+            <h2>Featured Projects</h2>
+            <p>A few projects that represent my learning and creativity.</p>
+        </div>
+
+        <div class="projects-container">
+
+            <!-- PROJECT 1 -->
+
+            <article class="project-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+                    alt="Laptop displaying a website analytics dashboard">
+
+                <div class="project-info">
+
+                    <h3>Personal Portfolio Website</h3>
+
+                    <p>
+                        A responsive personal portfolio website
+                        developed using HTML and CSS to showcase
+                        my background, technical skills and work.
+                    </p>
+
+                    <span class="project-tag">HTML & CSS</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 2 -->
+
+            <article class="project-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700"
+                    alt="Business data analytics dashboard with charts">
+
+                <div class="project-info">
+
+                    <h3>RetailIQ Analytics</h3>
+
+                    <p>
+                        An AI-powered retail analytics platform
+                        that uses machine learning for customer
+                        segmentation, churn prediction and
+                        purchasing pattern analysis.
+                    </p>
+
+                    <span class="project-tag">Python & Machine Learning</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 3 -->
+
+            <article class="project-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700"
+                    alt="Electronic circuit board representing an IoT project">
+
+                <div class="project-info">
+
+                    <h3>Smart IoT Monitoring System</h3>
+
+                    <p>
+                        An academic IoT project that uses sensors
+                        and an Arduino board to monitor environmental
+                        conditions and provide alerts.
+                    </p>
+
+                    <span class="project-tag">IoT & Arduino</span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
+
+        <div class="section-heading">
+            <span>Let's connect</span>
+            <h2>Get In Touch</h2>
+            <p>Have a question or an opportunity? Send me a message.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <form action="#" method="post">
+
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required>
+
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required>
+
+
+                <label for="message">Your Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Write your message here..."
+                    required></textarea>
+
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Designed and developed by Srimoni
+        </p>
+
+        <p>
+            &copy; 2026 Srimoni. All Rights Reserved.
+        </p>
+
+        <p>
+            Built with HTML and CSS.
+        </p>
+
+    </footer>
+
+</body>
+</html>
