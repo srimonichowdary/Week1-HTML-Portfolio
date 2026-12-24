@@ -1,0 +1,156 @@
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #f7f7fb;
+    color: #25243a;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #171936, #5145a5);
+    color: white;
+    padding: 55px 8%;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #242344;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #b9aaff;
+}
+
+/* SECTIONS */
+section {
+    padding: 55px 8%;
+}
+
+h2 {
+    color: #5145a5;
+    margin-bottom: 20px;
+}
+
+/* SKILLS */
+ul {
+    padding-left: 22px;
+}
+
+/* PROJECT CARDS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+.project-card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+/* BUTTONS */
+button {
+    background-color: #5145a5;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #30286f;
+}
+
+/* CONTACT FORM */
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* FOOTER */
+footer {
+    background-color: #242344;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    section {
+        padding: 35px 6%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px 9px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 400px) {
+    header {
+        padding: 35px 5%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        font-size: 14px;
+        margin: 5px;
+    }
+}
